@@ -1,0 +1,109 @@
+/* 双端门户附加样式：登录页、患者端、康复师端 */
+
+/* ---- 登录页 ---- */
+.auth-body {
+  background: linear-gradient(160deg, #0c3f3a, #082925);
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.auth-card {
+  width: 100%; max-width: 410px; background: #fff; border-radius: 20px;
+  padding: 30px 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+}
+.auth-brand { text-align: center; margin-bottom: 20px; }
+.auth-brand .logo { width: 54px; height: 54px; margin: 0 auto 10px; font-size: 26px; }
+.auth-brand h1 { font-size: 19px; }
+.auth-brand p { font-size: 11px; color: var(--muted); margin-top: 3px; letter-spacing: 1px; }
+.auth-tabs { display: flex; background: #f1f6f5; border-radius: 10px; padding: 4px; margin-bottom: 18px; }
+.auth-tabs button {
+  flex: 1; border: none; background: transparent; padding: 9px; border-radius: 8px;
+  font-size: 14px; font-family: inherit; cursor: pointer; color: var(--muted); transition: .15s;
+}
+.auth-tabs button.active { background: #fff; color: var(--teal); font-weight: 600; box-shadow: 0 2px 8px rgba(15, 46, 43, .08); }
+.auth-form label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.auth-form input, .auth-form select {
+  display: block; width: 100%; margin-top: 5px; border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; font-size: 14px; font-family: inherit; color: var(--ink); background: #fcfefd; outline: none;
+}
+.auth-form input:focus, .auth-form select:focus { border-color: var(--teal); background: #fff; }
+.auth-submit { width: 100%; margin-top: 6px; padding: 11px; font-size: 15px; }
+.auth-hint {
+  margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.8;
+  background: #f6faf9; border-radius: 10px; padding: 12px 14px;
+}
+.auth-hint b { color: var(--teal); }
+
+/* ---- 侧边栏用户 ---- */
+.sidebar-user {
+  margin-top: 14px; padding: 12px 14px; background: rgba(255, 255, 255, .06);
+  border-radius: 10px; font-size: 13px; color: #cfe9e3;
+}
+.sidebar-user .role { font-size: 11px; color: #7ff0e0; margin-top: 2px; }
+.sidebar-foot a { color: #7ff0e0; text-decoration: none; }
+
+/* ---- 区块切换 ---- */
+.sec { animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---- 状态徽章 ---- */
+.status-badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.status-badge.pending { background: #fef3c7; color: #b45309; }
+.status-badge.done { background: #dcfce7; color: #15803d; }
+
+/* ---- 资料卡片 ---- */
+.material-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; background: #fcfefd; }
+.material-card .m-head { display: flex; align-items: flex-start; gap: 10px; }
+.material-card h4 { font-size: 15px; flex: 1; }
+.material-card .m-content { font-size: 13.5px; color: #35504b; margin-top: 8px; white-space: pre-wrap; }
+.material-card .m-meta { font-size: 12px; color: var(--muted); margin-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.material-card .m-file { display: inline-flex; align-items: center; gap: 4px; color: var(--teal); text-decoration: none; font-size: 12.5px; }
+.material-card .m-ann { margin-top: 10px; background: var(--teal-soft); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--teal-dark); }
+
+/* ---- 报告卡片 ---- */
+.report-card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 12px; background: #fcfefd; }
+.report-card h4 { font-size: 16px; }
+.report-card .r-meta { font-size: 12px; color: var(--muted); margin: 6px 0 10px; }
+.report-card .r-content { font-size: 14px; color: #35504b; white-space: pre-wrap; line-height: 1.7; }
+
+/* ---- 康复师端布局 ---- */
+.therapist-layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+.patient-list-panel { position: sticky; top: 20px; max-height: calc(100vh - 120px); overflow-y: auto; }
+.search {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  font-size: 14px; font-family: inherit; margin-bottom: 12px; background: #fcfefd; outline: none;
+}
+.search:focus { border-color: var(--teal); background: #fff; }
+.patient-list-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px;
+  cursor: pointer; border: 1px solid transparent; transition: .15s;
+}
+.patient-list-item:hover { background: #f6faf9; }
+.patient-list-item.active { background: var(--teal-soft); border-color: #c6ded9; }
+.patient-list-item .avatar { width: 38px; height: 38px; flex: 0 0 38px; font-size: 15px; border-radius: 10px; }
+.patient-list-item .pl-info { flex: 1; min-width: 0; }
+.patient-list-item h4 { font-size: 14px; }
+.patient-list-item p { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.patient-list-item .pl-right { text-align: right; }
+.patient-list-item .pl-right .badge { margin-bottom: 3px; }
+
+.tab-bar { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin: 16px 0; flex-wrap: wrap; }
+.tab-bar button {
+  border: none; background: transparent; padding: 10px 14px; font-size: 14px; font-family: inherit;
+  cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: .15s;
+}
+.tab-bar button.active { color: var(--teal); font-weight: 600; border-bottom-color: var(--teal); }
+
+.review-box { border: 1px dashed var(--line); border-radius: 12px; padding: 14px; margin-top: 12px; background: #fbfdfd; }
+.review-box textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  font-size: 13.5px; font-family: inherit; resize: vertical; margin-top: 8px; outline: none;
+}
+.review-box textarea:focus { border-color: var(--teal); }
+.review-box .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.review-box select { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-family: inherit; font-size: 13px; }
+
+.empty-sm { text-align: center; color: var(--muted); padding: 28px; font-size: 13px; }
+
+@media (max-width: 900px) {
+  .therapist-layout { grid-template-columns: 1fr; }
+  .patient-list-panel { position: static; max-height: none; }
+}

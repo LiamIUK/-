@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>训练任务 · 注意力康复训练系统</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="task-body">
+  <div class="task-shell">
+    <header class="task-top">
+      <a class="back-link" id="backLink" href="/">← 返回</a>
+      <div class="task-title" id="taskTitle">训练任务</div>
+      <div id="progressText">0 / 0</div>
+    </header>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+    <section class="task-screen" id="screenIntro">
+      <div class="intro-card">
+        <span class="pill" id="introTag">评估任务</span>
+        <h2 id="introTitle"></h2>
+        <p id="introDesc"></p>
+        <div class="intro-meta" id="introMeta"></div>
+        <button class="btn primary lg" id="startBtn">开始</button>
+        <p class="tiny">请保持坐姿、双手放在键盘上，训练过程中不要切换窗口。</p>
+      </div>
+    </section>
+
+    <section class="task-screen hidden" id="screenRun">
+      <div class="stage" id="stage">
+        <div class="stimulus" id="stimulus"></div>
+        <div class="stroop-options hidden" id="stroopOptions"></div>
+        <div class="stage-hint" id="stageHint"></div>
+        <div class="feedback" id="feedback"></div>
+      </div>
+      <div class="run-foot" id="runHint">按空格键或点击屏幕进行反应</div>
+    </section>
+
+    <section class="task-screen hidden" id="screenResult">
+      <div class="result-card">
+        <div class="score-ring" id="scoreRing">
+          <div>
+            <span id="scoreValue">0</span>
+            <small>综合得分</small>
+          </div>
+        </div>
+        <h2 id="resultTitle">训练完成</h2>
+        <p class="muted" id="resultComment"></p>
+        <div class="result-grid" id="resultMetrics"></div>
+        <div class="result-actions">
+          <button class="btn ghost" id="againBtn">再练一次</button>
+          <a class="btn primary" id="doneBtn" href="/">返回患者档案</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/task.js"></script>
+</body>
+</html>

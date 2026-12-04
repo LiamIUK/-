@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>康复师端 · 注意力康复训练系统</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🧠</div>
+        <div>
+          <h1>注意力康复</h1>
+          <p>康复师端 CLINICIAN</p>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#" data-sec="work" class="active"><span>▦</span> 工作台</a>
+        <a href="#" data-sec="accounts"><span>🔑</span> 账号管理</a>
+      </nav>
+      <div class="sidebar-user" id="sidebarUser"></div>
+      <div class="sidebar-foot">v0.2 · 康复师端<br><a href="#" id="logoutLink">退出登录</a></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">工作台</h2>
+          <p class="muted" id="welcomeText"></p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn ghost" id="seedBtn">载入演示数据</button>
+          <button class="btn primary" id="addBtn">＋ 新建患者</button>
+        </div>
+      </header>
+
+      <!-- 工作台 -->
+      <section class="sec" id="sec-work">
+        <section class="stats-grid" id="overview"></section>
+        <div class="therapist-layout">
+          <div class="panel patient-list-panel">
+            <div class="panel-head"><h3>患者列表</h3><span class="muted" id="patientCount"></span></div>
+            <input class="search" id="searchInput" placeholder="搜索姓名 / 编号...">
+            <div id="patientList"></div>
+          </div>
+
+          <div class="panel" id="detailPane">
+            <div class="empty" id="detailEmpty"><h4>请选择一位患者</h4><p>从左侧列表选择患者，查看资料、审核标注、出具报告。</p></div>
+            <div id="detailContent" class="hidden">
+              <div class="patient-head" id="detailHead"></div>
+              <div class="tab-bar" id="tabBar">
+                <button data-tab="materials" class="active">资料审核</button>
+                <button data-tab="training">训练数据</button>
+                <button data-tab="reports">评估报告</button>
+                <button data-tab="profile">档案信息</button>
+              </div>
+              <div id="tabMaterials"></div>
+              <div id="tabTraining" class="hidden"></div>
+              <div id="tabReports" class="hidden"></div>
+              <div id="tabProfile" class="hidden"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 账号管理 -->
+      <section class="sec hidden" id="sec-accounts">
+        <div class="panel">
+          <div class="panel-head"><h3>新增账号</h3><span class="muted">仅管理员可见</span></div>
+          <div class="form-grid" style="max-width:680px">
+            <label>用户名 <input id="uUsername" required autocomplete="off"></label>
+            <label>姓名 <input id="uName" required></label>
+            <label>密码 <input id="uPassword" type="password" required minlength="4"></label>
+            <label>角色
+              <select id="uRole"><option value="therapist">康复师</option><option value="admin">管理员</option></select>
+            </label>
+          </div>
+          <div class="modal-actions"><button class="btn primary" id="addUserBtn">新增账号</button></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>现有账号</h3><span class="muted" id="userCount"></span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>用户名</th><th>姓名</th><th>角色</th><th>创建时间</th></tr></thead>
+              <tbody id="userBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 新建患者 -->
+  <div class="modal hidden" id="modal">
+    <div class="modal-card">
+      <div class="modal-head"><h3>新建患者</h3><button class="icon-btn" id="closeModal" type="button">×</button></div>
+      <form id="patientForm">
+        <label>姓名 *
+          <input name="name" required maxlength="30" placeholder="例如：王小明" autocomplete="off">
+        </label>
+        <div class="form-grid">
+          <label>年龄
+            <input name="age" type="number" min="3" max="110" placeholder="9">
+          </label>
+          <label>性别
+            <select name="gender"><option>男</option><option>女</option><option>未知</option></select>
+          </label>
+        </div>
+        <label>联系电话
+          <input name="phone" maxlength="20" placeholder="可选">
+        </label>
+        <label>备注
+          <textarea name="note" rows="3" placeholder="主要困扰、家长/老师观察等"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn ghost" id="cancelModal">取消</button>
+          <button type="submit" class="btn primary">创建档案</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/chart.js"></script>
+  <script src="/js/therapist.js"></script>
+</body>
+</html>

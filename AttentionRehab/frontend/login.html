@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · 注意力康复训练系统</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="logo">🧠</div>
+      <h1>注意力康复训练系统</h1>
+      <p>BEHAVIOR INTERVENTION</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button id="tabLogin" class="active" type="button">登录</button>
+      <button id="tabRegister" type="button">患者注册</button>
+    </div>
+
+    <form class="auth-form" id="loginForm">
+      <label>用户名
+        <input name="username" required autocomplete="username" placeholder="请输入用户名">
+      </label>
+      <label>密码
+        <input name="password" type="password" required autocomplete="current-password" placeholder="请输入密码">
+      </label>
+      <button class="btn primary auth-submit" type="submit">登 录</button>
+    </form>
+
+    <form class="auth-form hidden" id="registerForm">
+      <label>用户名
+        <input name="username" required minlength="2" autocomplete="off" placeholder="登录用，至少 2 位">
+      </label>
+      <label>密码
+        <input name="password" type="password" required minlength="4" autocomplete="new-password" placeholder="至少 4 位">
+      </label>
+      <label>姓名
+        <input name="name" required maxlength="30" placeholder="真实姓名">
+      </label>
+      <div class="form-grid">
+        <label>年龄
+          <input name="age" type="number" min="3" max="110" placeholder="9">
+        </label>
+        <label>性别
+          <select name="gender"><option>男</option><option>女</option><option>未知</option></select>
+        </label>
+      </div>
+      <button class="btn primary auth-submit" type="submit">注册并登录</button>
+    </form>
+
+    <div class="auth-hint">
+      演示账号：<b>therapist / therapist123</b>（康复师）<br>
+      管理员：<b>admin / admin123</b><br>
+      患者可点击上方「患者注册」自助创建账号。
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
